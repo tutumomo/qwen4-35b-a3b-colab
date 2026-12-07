@@ -1,0 +1,45 @@
+name: Bug Report / 推論部署問題回報
+description: 回報 Colab 執行錯誤、OOM、下載失敗或引擎相容性問題
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: Colab GPU 類型
+      options:
+        - H100 80GB
+        - A100 80GB
+        - A100 40GB
+        - L4 24GB
+        - T4 16GB
+        - 其他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: 使用的推論引擎
+      options:
+        - auto
+        - llama.cpp
+        - vllm
+    validations:
+      required: true
+
+  - type: input
+    id: step
+    attributes:
+      label: 發生錯誤的步驟
+      placeholder: 例如：Step 3 安裝引擎 / Step 4 啟動服務
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 錯誤訊息或 /tmp/qwen4_server.log 內容
+      description: 請貼上 Step 1 硬體偵測結果與錯誤日誌（請勿包含 HF_TOKEN 或 API_KEY）。
+      render: text
+    validations:
+      required: true
