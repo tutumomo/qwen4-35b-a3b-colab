@@ -91,7 +91,7 @@ qwen4-35b-a3b-colab/
 
 ## 實用提示與常見排錯
 
-- **重啟 Colab 免重下載**：於 Step 2 勾選 `CACHE_TO_GDRIVE = True`，將模型權重快取至 Google Drive（建議預留 40～70 GB 空間）。
+- **Google Drive 冷備份（雙層同步，避免重複下載）**：於 Step 2 勾選 `CACHE_TO_GDRIVE = True`（可自訂 `GDRIVE_CACHE_DIR`）。Notebook 會採用 **Google Drive ↔ 本機 NVMe SSD 雙層同步**（先還原至 `/content/qwen4_cache` 再執行 `mmap` 推論，首次下載完再自動備份回 Drive），避免直接在 Drive FUSE 上 `mmap` 造成卡頓或 symlink 錯誤（需 Google Drive 剩餘至少 40～70 GB 空間；空間不足時會自動略過備份）。
 - **提升 Hugging Face 下載速度**：於 Colab 左側 **Secrets（鑰匙圖示）** 新增 `HF_TOKEN`，並於 Step 2 勾選 `USE_HF_TOKEN_SECRET = True`。
 - **公開端點保護**：開啟 Cloudflare Tunnel 時，建議在 Step 2 填入自訂 `API_KEY`。
 - **遇到 OOM（記憶體不足）**：回到 Step 2 調降 `GGUF_QUANT`（例如改為 `UD-IQ3_XXS` / `UD-IQ2_XXS`）、縮減 `CTX_SIZE`，或停用 `ENABLE_VISION`（節省 ~0.8 GB VRAM）。
